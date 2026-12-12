@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Перенаправление на сайт RmyatoLauncher</title>
+    <title>Перенаправление в RmyatoLauncher</title>
     <link rel="icon" href="https://uploads.onecompiler.io/43bwbqbxa/44v59a2k5/rmyatolauncher.ico" type="image/x-icon">
     <style>
         :root {
@@ -150,26 +150,39 @@
             <img src="https://uploads.onecompiler.io/43bwbqbxa/44v59a2k5/rmyatolauncher.ico" alt="RmyatoLauncher">
         </div>
 
-        <h1>Перенаправляем вас в сайт лаунчера...</h1>
-        <p>Сейчас тебя перенаправит на сайт <span class="launcher-badge">RmyatoLauncher</span>.</p>
+        <h1>Перенаправляем вас в лаунчер...</h1>
+        <p>Сейчас тебя перенаправит в <span class="launcher-badge">RmyatoLauncher</span>.</p>
 
         <div class="progress-track">
             <div class="progress-bar" id="progressBar"></div>
         </div>
 
-        <a class="redirect-btn" id="redirectLink" href="index.html">Перейти сейчас</a>
+        <a class="redirect-btn" id="redirectLink" href="RmyatoLauncher://open">Открыть RmyatoLauncher</a>
     </main>
 
     <script>
-        // Укажи нужную ссылку: например "index.html", "download.html" или свой протокол "rmyatolauncher://open"
-        const TARGET_URL = "index.html";
-        const DELAY_MS = 2000;
+        const APP_URL = "RmyatoLauncher://open";
+        const FALLBACK_URL = "download.html";
+        const DELAY_MS = 1500;
 
         const progressBar = document.getElementById("progressBar");
         const redirectLink = document.getElementById("redirectLink");
-        redirectLink.href = TARGET_URL;
+        redirectLink.href = APP_URL;
 
         const startTime = performance.now();
+        let launched = false;
+
+        function openApp() {
+            if (launched) return;
+            launched = true;
+            window.location.href = APP_URL;
+
+            setTimeout(() => {
+                if (!document.hidden) {
+                    window.location.href = FALLBACK_URL;
+                }
+            }, 2500);
+        }
 
         function updateProgress(now) {
             const elapsed = now - startTime;
@@ -179,7 +192,7 @@
             if (elapsed < DELAY_MS) {
                 requestAnimationFrame(updateProgress);
             } else {
-                window.location.href = TARGET_URL;
+                openApp();
             }
         }
 
